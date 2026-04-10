@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker | Details</title>
+  <link rel="stylesheet" href="16.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div>
+      <p class="eyebrow">Personal finance workspace</p>
+      <h1>Expense Tracker</h1>
+    </div>
+    <div class="top-actions">
+      <button id="themeCycleBtn" class="theme-cycle" type="button">Theme: Ocean</button>
+      <button id="resetViewBtn" class="secondary-btn top-btn" type="button">Reset View</button>
+      <button id="logoutBtn" class="danger-btn top-btn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card hero-card card-wide">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Tracker summary</p>
+          <h3>Welcome back</h3>
+        </div>
+        <div class="mini-profile">
+          <div class="mini-profile-badge" id="profileBadge">ET</div>
+          <div>
+            <p id="profileName" class="profile-name">User</p>
+            <p id="profileMeta" class="profile-meta">Tracking your spending habits</p>
+          </div>
+        </div>
+      </div>
+      <p class="helper-text">Log expenses, build savings, and switch the interface theme whenever you want.</p>
+    </section>
+
+    <section class="card metric-card">
+      <span class="metric-label">Income</span>
+      <p id="incomeDisplay">NGN 0.00</p>
+      <span class="metric-foot">Monthly cash inflow</span>
+    </section>
+
+    <section class="card metric-card">
+      <span class="metric-label">Savings Balance</span>
+      <p id="savingsTotal">NGN 0.00</p>
+      <span class="metric-foot">Available to withdraw</span>
+    </section>
+
+    <section class="card metric-card">
+      <span class="metric-label">Budget Cap</span>
+      <p id="budgetDisplay">NGN 0.00</p>
+      <span class="metric-foot">Your spending limit</span>
+    </section>
+
+    <section class="card">
+      <h3>Add Expense</h3>
+      <form id="expenseForm">
+        <input type="text" id="title" placeholder="Expense title" required>
+        <select id="category" required>
+          <option value="" disabled selected>Select category</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Health">Health</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="field-row">
+          <input type="number" id="amount" placeholder="Amount (NGN)" min="0.01" step="0.01" required>
+          <input type="date" id="date" required>
+        </div>
+        <button class="form-btn" type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Monthly Income</h3>
+      <input type="number" id="incomeInput" placeholder="Enter income (NGN)" min="0" step="0.01">
+      <button id="saveIncomeBtn" class="form-btn" type="button">Save Income</button>
+      <p class="helper-text">Set your monthly inflow to track savings progress more accurately.</p>
+    </section>
+
+    <section class="card">
+      <h3>Savings Wallet</h3>
+      <div class="savings-actions">
+        <input type="number" id="addSavingsInput" placeholder="Amount to add" min="0.01" step="0.01">
+        <button id="saveSavingsBtn" type="button">Add Savings</button>
+      </div>
+      <div class="savings-actions reduce">
+        <input type="number" id="reduceSavingsInput" placeholder="Amount to take out" min="0.01" step="0.01">
+        <button id="reduceSavingsBtn" class="secondary-btn" type="button">Take Out Savings</button>
+      </div>
+      <div class="progress-bar">
+        <div id="savingsProgress"></div>
+      </div>
+      <p class="helper-text" id="savingsHint">Savings progress is measured against your monthly income.</p>
+    </section>
+
+    <section class="card">
+      <h3>Monthly Budget Limit</h3>
+      <input type="number" id="budgetInput" placeholder="Set budget (NGN)" min="0" step="0.01">
+      <button id="saveBudgetBtn" class="form-btn" type="button">Save Budget</button>
+      <p id="budgetAlert" class="alert-text"></p>
+    </section>
+
+    <section class="card highlight">
+      <h3>Weekly Spending</h3>
+      <p id="weeklyTotal">NGN 0.00</p>
+    </section>
+
+    <section class="card highlight">
+      <h3>Yearly Spending</h3>
+      <p id="yearlyTotal">NGN 0.00</p>
+    </section>
+
+    <section class="card">
+      <h3>Search & Filter</h3>
+      <input type="text" id="searchInput" placeholder="Search by title...">
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Bills">Bills</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Health">Health</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="month" id="filterMonth">
+    </section>
+
+    <section class="card">
+      <h3>Monthly Breakdown</h3>
+      <ul id="monthlyList" class="data-list"></ul>
+    </section>
+
+    <section class="card">
+      <h3>Category Spending</h3>
+      <ul id="categoryList" class="data-list"></ul>
+    </section>
+
+    <section class="card card-wide">
+      <div class="split-head">
+        <h3>Expense History</h3>
+        <button id="toggleExpensesBtn" class="secondary-btn" type="button">Show All Expenses</button>
+      </div>
+      <ul id="expenseHistory" class="history-list"></ul>
+    </section>
+
+    <section class="card">
+      <h3>Export Data</h3>
+      <button id="exportCSVBtn" class="form-btn" type="button">Export CSV</button>
+    </section>
+
+    <section class="card chart-card card-wide">
+      <h3>Monthly Spending Chart</h3>
+      <canvas id="monthlyChart"></canvas>
+    </section>
+  </main>
+
+  <script src="16.js"></script>
+</body>
+</html>
